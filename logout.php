@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/install_guard.php';
 require_once 'includes/db.php';
 // Garante que a sessão seja iniciada para que possa ser destruída.
 if (session_status() === PHP_SESSION_NONE) {

@@ -1,6 +1,7 @@
 <?php
 // Cria (ou redefine a senha de) um administrador:  php install/create_admin.php usuario "Nome Completo"
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit('CLI only'); }
+require __DIR__ . '/../includes/install_guard.php';
 require __DIR__ . '/../includes/db.php';
 [$_, $username, $name] = $argv + [null, null, null];
 if (!$username || !$name) exit("Uso: php install/create_admin.php usuario \"Nome Completo\"\n");

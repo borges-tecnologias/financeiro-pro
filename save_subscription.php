@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/install_guard.php';
 // Desliga a exibição de erros na tela para não quebrar o JSON
 ini_set('display_errors', 0);
 header('Content-Type: application/json');

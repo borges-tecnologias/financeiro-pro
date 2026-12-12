@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/install_guard.php';
 date_default_timezone_set('America/Sao_Paulo');
 // Produção: erros vão para log protegido, nunca para a tela
 ini_set('display_errors', 0);

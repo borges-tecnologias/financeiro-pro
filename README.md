@@ -13,7 +13,7 @@ backup, notificações push e API para o aplicativo Android (sincronização off
 
 ### Pelo navegador (recomendado)
 1. Copie os arquivos para a pasta do site e rode `composer install --no-dev`.
-2. Abra `https://seu-dominio/install.php`. O assistente:
+2. Abra o site no navegador: enquanto não estiver instalado, qualquer página leva ao `install.php`. O assistente:
    - verifica PHP, extensões, Composer, `mysqldump`/`tar` e as **permissões das pastas**. Quando algo falha,
      mostra o comando `sudo` pronto para corrigir, com o botão **Copiar**;
    - conecta ao **MariaDB ou MySQL** (cria o banco se quiser) e escolhe a collation ideal do servidor;

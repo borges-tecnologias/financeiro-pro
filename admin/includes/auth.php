@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../includes/install_guard.php';
 // admin/includes/auth.php
 
 // Inicia a sessão se ainda não foi iniciada.

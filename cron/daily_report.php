@@ -14,6 +14,7 @@ ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit('CLI only'); }
+require_once __DIR__ . '/../includes/install_guard.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/config_loader.php';
 

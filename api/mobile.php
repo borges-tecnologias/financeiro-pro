@@ -22,6 +22,7 @@ error_reporting(E_ALL);
 
 require_once __DIR__ . '/../includes/security.php';
 ini_set('error_log', fp_log_path('mobile_api'));
+require_once __DIR__ . '/../includes/install_guard.php';
 require_once __DIR__ . '/../includes/db.php';
 $conn->set_charset('utf8mb4');
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);

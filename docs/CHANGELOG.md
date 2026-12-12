@@ -24,6 +24,9 @@ Primeira versão pública.
   **Copiar**; testa a conexão (e cria o banco, se quiser); cria o administrador com usuário e senha escolhidos;
   gera `includes/db.php`/`includes/config.php`, aplica as migrações e se autoexclui. Fica bloqueado após a instalação
   e o atualizador nunca o envia para uma instalação existente.
+- Sistema ainda não instalado (sem `includes/db.php`): as páginas (`index.php`, `login.php`, Painel Admin…)
+  **redirecionam automaticamente para o `install.php`**; as APIs respondem `503` em JSON e os scripts de linha de
+  comando (cron, migrações) mostram um aviso claro em vez de erro fatal.
 - Instalação pela linha de comando: `install/schema.sql` (estrutura sem dados, compatível com MySQL 5.7+/8.x e
   MariaDB 10.3+) e `install/create_admin.php`.
 - Documentação: `README.md`, `docs/API.md` e este changelog.
