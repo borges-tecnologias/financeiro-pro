@@ -1,0 +1,9 @@
+{
+    "require": {
+        "smalot/pdfparser": "^2.12",
+        "pragmarx/google2fa": "^9.0",
+        "google/apiclient": "^2.19",
+        "phpmailer/phpmailer": "^7.0",
+        "minishlink/web-push": "^10.0"
+    }
+}

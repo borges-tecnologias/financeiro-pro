@@ -1,0 +1,21 @@
+{
+  "name": "Portal Financeiro",
+  "short_name": "Financeiro",
+  "start_url": "/index.php",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#4f46e5",
+  "description": "Controle financeiro pessoal e familiar.",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

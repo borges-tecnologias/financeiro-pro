@@ -1,0 +1,1372 @@
+/* ============================================================================
+   FINANCEIRO PRO — DESIGN SYSTEM MULTI-TEMA (BRANCO / ATUAL / DARK)
+   Estilos profissionais unificados para Portal, Login, 2FA e Painel Admin
+   ============================================================================ */
+
+/* ---------- 1. TOKENS DE CORES POR TEMA ---------- */
+
+/* Tema Padrão (Cor Atual Refinada — Slate Azul Profissional) */
+:root,
+html[data-theme="default"] {
+    --fp-bg-canvas: #111827;
+    --fp-bg-sidebar: #182132;
+    --fp-bg-topbar: rgba(17, 24, 39, 0.85);
+    --fp-bg-card: #1f2937;
+    --fp-bg-card-elevated: #263346;
+    --fp-bg-subtle: #161f2e;
+    --fp-bg-input: #111827;
+    --fp-bg-hover: rgba(55, 65, 81, 0.55);
+    --fp-border: #374151;
+    --fp-border-subtle: rgba(75, 85, 99, 0.45);
+    --fp-text-primary: #f8fafc;
+    --fp-text-secondary: #cbd5e1;
+    --fp-text-muted: #94a3b8;
+    --fp-text-subtle: #64748b;
+    --fp-accent: #6366f1;
+    --fp-accent-hover: #4f46e5;
+    --fp-accent-soft: rgba(99, 102, 241, 0.16);
+    --fp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --fp-shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.35);
+    --fp-shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+    --fp-ring: rgba(99, 102, 241, 0.35);
+    --fp-scrollbar: #475569;
+    --fp-scrollbar-hover: #64748b;
+    --fp-chart-text: #cbd5e1;
+    --fp-chart-muted: #94a3b8;
+    --fp-chart-grid: rgba(71, 85, 105, 0.45);
+    --fp-chart-border: #1f2937;
+    --fp-chart-tooltip-bg: #0f172a;
+    --fp-chart-tooltip-text: #f8fafc;
+    --fp-chart-tooltip-border: #334155;
+}
+
+/* Tema Dark (Preto Profundo / Obsidian Carbon) */
+html[data-theme="dark"] {
+    --fp-bg-canvas: #07080b;
+    --fp-bg-sidebar: #0d0e13;
+    --fp-bg-topbar: rgba(7, 8, 11, 0.88);
+    --fp-bg-card: #12141b;
+    --fp-bg-card-elevated: #191c26;
+    --fp-bg-subtle: #0c0d12;
+    --fp-bg-input: #0b0c10;
+    --fp-bg-hover: rgba(39, 42, 54, 0.65);
+    --fp-border: #232632;
+    --fp-border-subtle: rgba(45, 49, 64, 0.55);
+    --fp-text-primary: #fafafa;
+    --fp-text-secondary: #d4d4d8;
+    --fp-text-muted: #a1a1aa;
+    --fp-text-subtle: #71717a;
+    --fp-accent: #818cf8;
+    --fp-accent-hover: #6366f1;
+    --fp-accent-soft: rgba(129, 140, 248, 0.16);
+    --fp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --fp-shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.7);
+    --fp-shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.85);
+    --fp-ring: rgba(129, 140, 248, 0.4);
+    --fp-scrollbar: #2e3240;
+    --fp-scrollbar-hover: #454b61;
+    --fp-chart-text: #e4e4e7;
+    --fp-chart-muted: #a1a1aa;
+    --fp-chart-grid: rgba(63, 63, 70, 0.45);
+    --fp-chart-border: #12141b;
+    --fp-chart-tooltip-bg: #09090b;
+    --fp-chart-tooltip-text: #fafafa;
+    --fp-chart-tooltip-border: #27272a;
+}
+
+/* Tema Branco (Light Suave Executivo — Sem Ofuscamento / Conforto Visual) */
+html[data-theme="light"] {
+    --fp-bg-canvas: #e6ebf2;
+    --fp-bg-sidebar: #eff3f8;
+    --fp-bg-topbar: rgba(239, 243, 248, 0.92);
+    --fp-bg-card: #f8fafc;
+    --fp-bg-card-elevated: #eff3f8;
+    --fp-bg-subtle: #e2e8f0;
+    --fp-bg-input: #f8fafc;
+    --fp-bg-hover: #dfe6f0;
+    --fp-border: #cbd5e1;
+    --fp-border-subtle: #d8e0eb;
+    --fp-text-primary: #1e293b;
+    --fp-text-secondary: #334155;
+    --fp-text-muted: #52637a;
+    --fp-text-subtle: #64748b;
+    --fp-accent: #4f46e5;
+    --fp-accent-hover: #4338ca;
+    --fp-accent-soft: #e0e7ff;
+    --fp-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --fp-shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+    --fp-shadow-lg: 0 16px 34px -8px rgba(15, 23, 42, 0.14);
+    --fp-ring: rgba(79, 70, 229, 0.22);
+    --fp-scrollbar: #94a3b8;
+    --fp-scrollbar-hover: #64748b;
+    --fp-chart-text: #1e293b;
+    --fp-chart-muted: #475569;
+    --fp-chart-grid: rgba(100, 116, 139, 0.25);
+    --fp-chart-border: #f8fafc;
+    --fp-chart-tooltip-bg: #1e293b;
+    --fp-chart-tooltip-text: #f8fafc;
+    --fp-chart-tooltip-border: #334155;
+}
+
+/* ---------- 2. BASE GLOBAL & TIPOGRAFIA FINTECH ---------- */
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--fp-bg-canvas) !important;
+    color: var(--fp-text-secondary) !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Alinhamento tabular para valores monetários e datas */
+table td,
+[id*="total"],
+[id*="kpi-"],
+.font-mono {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 3. TOPBAR PROFISSIONAL & SELETOR DE TEMA ---------- */
+
+.fp-topbar {
+    background-color: var(--fp-bg-topbar);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--fp-border);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.fp-theme-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    background-color: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+}
+
+.fp-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fp-text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.fp-theme-btn:hover {
+    color: var(--fp-text-primary);
+}
+
+.fp-theme-btn.is-active {
+    background-color: var(--fp-accent);
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+}
+
+.fp-theme-btn.is-active i {
+    color: #ffffff !important;
+}
+
+.fp-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+    color: var(--fp-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.fp-icon-btn:hover {
+    background-color: var(--fp-bg-hover);
+    color: var(--fp-text-primary);
+    border-color: var(--fp-accent);
+}
+
+.fp-icon-btn.is-active {
+    background-color: var(--fp-accent-soft);
+    color: var(--fp-accent) !important;
+    border-color: var(--fp-accent);
+}
+
+.fp-kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    border-radius: 5px;
+    background-color: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
+    color: var(--fp-text-muted);
+}
+
+/* ---------- 4. SIDEBAR PROFISSIONAL & RETRÁTIL ---------- */
+
+#sidebar {
+    background-color: var(--fp-bg-sidebar) !important;
+    border-right: 1px solid var(--fp-border) !important;
+    box-shadow: var(--fp-shadow-sm);
+}
+
+.fp-nav-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fp-text-subtle);
+    padding: 10px 12px 4px;
+    user-select: none;
+    transition: opacity 0.2s ease;
+}
+
+#sidebar .menu-item {
+    display: flex;
+    align-items: center;
+    padding: 2px 4px !important;
+    border-radius: 10px;
+    color: var(--fp-text-muted);
+    transition: all 0.18s ease;
+    border-left: 3px solid transparent;
+    animation: none;
+}
+
+#sidebar .menu-item > div {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+#sidebar .menu-item:hover {
+    background: var(--fp-bg-hover) !important;
+    color: var(--fp-text-primary) !important;
+    transform: translateX(2px);
+}
+
+#sidebar .menu-item:hover span {
+    color: var(--fp-text-primary) !important;
+}
+
+#sidebar .menu-item.active,
+#sidebar .menu-item.bg-indigo-600 {
+    background: var(--fp-accent-soft) !important;
+    color: var(--fp-accent) !important;
+    border-left: 3px solid var(--fp-accent) !important;
+    box-shadow: none !important;
+}
+
+#sidebar .menu-item.active span,
+#sidebar .menu-item.bg-indigo-600 span {
+    color: var(--fp-text-primary) !important;
+    font-weight: 600;
+}
+
+html[data-theme="light"] #sidebar .menu-item.active span,
+html[data-theme="light"] #sidebar .menu-item.bg-indigo-600 span,
+html[data-theme="light"] #sidebar .menu-item.active i,
+html[data-theme="light"] #sidebar .menu-item.bg-indigo-600 i {
+    color: #4f46e5 !important;
+}
+
+#sidebar .menu-item.active i,
+#sidebar .menu-item.bg-indigo-600 i {
+    color: var(--fp-accent) !important;
+}
+
+/* Estado retraído da Sidebar (Desktop) */
+@media (min-width: 768px) {
+    body.fp-sidebar-collapsed #sidebar {
+        width: 76px !important;
+    }
+
+    body.fp-sidebar-collapsed #sidebar .fp-brand-text,
+    body.fp-sidebar-collapsed #sidebar .fp-nav-group-label,
+    body.fp-sidebar-collapsed #sidebar .menu-item span,
+    body.fp-sidebar-collapsed #sidebar .fp-sidebar-footer-text {
+        display: none !important;
+    }
+
+    body.fp-sidebar-collapsed #sidebar .menu-item > div {
+        justify-content: center;
+        padding: 10px 0;
+    }
+
+    body.fp-sidebar-collapsed #sidebar .fp-sidebar-header {
+        justify-content: center;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    body.fp-sidebar-collapsed #sidebar-collapse-btn i {
+        transform: rotate(180deg);
+    }
+}
+
+/* ---------- 5. MODO PRIVACIDADE (OCULTAR VALORES) ---------- */
+
+body.fp-privacy-mode .fp-money-value {
+    filter: blur(7px);
+    user-select: none;
+    transition: filter 0.2s ease;
+}
+
+body.fp-privacy-mode .fp-money-value:hover {
+    filter: blur(0);
+}
+
+/* ---------- 6. BARRA DE FILTROS RÁPIDOS & RESUMO DE FATURAS ---------- */
+
+.fp-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
+    color: var(--fp-text-muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.fp-filter-pill:hover {
+    border-color: var(--fp-accent);
+    color: var(--fp-text-primary);
+}
+
+.fp-filter-pill.is-active {
+    background-color: var(--fp-accent);
+    border-color: var(--fp-accent);
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+
+.fp-filter-pill .fp-pill-count {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    background-color: rgba(148, 163, 184, 0.18);
+}
+
+.fp-filter-pill.is-active .fp-pill-count {
+    background-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff !important;
+}
+
+.fp-kpi-card {
+    background-color: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--fp-shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.fp-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--fp-shadow-md);
+}
+
+/* ---------- 7. COMMAND PALETTE (CTRL+K) ---------- */
+
+#fp-command-palette {
+    background: rgba(2, 6, 23, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.fp-cmd-box {
+    background-color: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
+    box-shadow: var(--fp-shadow-lg);
+    color: var(--fp-text-primary);
+}
+
+.fp-cmd-input {
+    background: transparent;
+    color: var(--fp-text-primary);
+}
+
+.fp-cmd-input::placeholder {
+    color: var(--fp-text-muted);
+}
+
+.fp-cmd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 13px;
+    color: var(--fp-text-secondary);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fp-cmd-item:hover,
+.fp-cmd-item.is-selected {
+    background-color: var(--fp-accent-soft);
+    color: var(--fp-text-primary);
+}
+
+.fp-cmd-item.is-selected i {
+    color: var(--fp-accent);
+}
+
+/* ---------- 8. SCROLL-TO-TOP ---------- */
+
+#fp-scroll-top-btn {
+    background-color: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
+    color: var(--fp-text-primary);
+    box-shadow: var(--fp-shadow-md);
+}
+
+#fp-scroll-top-btn:hover {
+    background-color: var(--fp-accent);
+    border-color: var(--fp-accent);
+    color: #ffffff;
+}
+
+/* ---------- 8.1 BARRA DE EXPORTAÇÃO EXECUTIVA (IMAGEM / PDF / EXCEL) ---------- */
+
+.fp-export-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 10px;
+    background-color: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+    box-shadow: var(--fp-shadow-sm);
+}
+
+.fp-export-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fp-text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+
+.fp-export-btn i {
+    font-size: 13px;
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.fp-export-btn.fp-exp-img i { color: #38bdf8; }
+.fp-export-btn.fp-exp-pdf i { color: #f87171; }
+.fp-export-btn.fp-exp-xls i { color: #34d399; }
+
+html[data-theme="light"] .fp-export-btn.fp-exp-img i { color: #0284c7; }
+html[data-theme="light"] .fp-export-btn.fp-exp-pdf i { color: #dc2626; }
+html[data-theme="light"] .fp-export-btn.fp-exp-xls i { color: #16a34a; }
+
+.fp-export-btn:hover {
+    transform: translateY(-1px);
+}
+
+.fp-export-btn.fp-exp-img:hover {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+}
+.fp-export-btn.fp-exp-pdf:hover {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+}
+.fp-export-btn.fp-exp-xls:hover {
+    background-color: #16a34a !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(22, 163, 74, 0.3);
+}
+
+.fp-export-btn:hover i,
+.fp-export-btn:hover span {
+    color: #ffffff !important;
+}
+
+/* Correção definitiva do bug clássico Tailwind Preflight (img { display: block }) + html2canvas FontMetrics:
+   O html2canvas mede a linha de base (baseline) da fonte inserindo um <img> 1x1 inline ao lado de um <span>.
+   Sem display:inline nesse 1x1 gif, todos os textos e botões saem deslocados 8px para baixo na imagem exportada! */
+img[src^="data:image/gif;base64,R0lGODlhAQAB"] {
+    display: inline !important;
+    vertical-align: baseline !important;
+}
+
+/* Modo Captura Limpa de Imagem HD (Aplicado SOMENTE no clone oculto para não piscar a tela do usuário!) */
+.fp-export-capturing,
+.fp-export-capturing *,
+.fp-export-capturing *::before,
+.fp-export-capturing *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+.fp-export-capturing,
+.fp-export-capturing.animate-slide-up,
+.fp-export-capturing .animate-slide-up,
+.fp-export-capturing.animate-fade-in,
+.fp-export-capturing .animate-fade-in,
+.fp-export-capturing.animate-scale-in,
+.fp-export-capturing .animate-scale-in,
+.fp-export-capturing.animate-slide-in,
+.fp-export-capturing .animate-slide-in,
+.fp-export-capturing.animate-slide-in-right,
+.fp-export-capturing .animate-slide-in-right {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.fp-export-capturing .fp-no-export,
+.fp-export-capturing .actions-cell,
+.fp-export-capturing .fp-col-actions,
+.fp-export-capturing #delete-all-btn,
+.fp-export-capturing #delete-all-transactions-btn,
+.fp-export-capturing #account-delete-all-btn,
+.fp-export-capturing #select-all-account,
+.fp-export-capturing .account-transaction-checkbox,
+.fp-export-capturing #add-transaction-row,
+.fp-export-capturing #add-account-row,
+.fp-export-capturing #add-revenue-row,
+.fp-export-capturing #add-expense-row,
+.fp-export-capturing #add-loan-row {
+    display: none !important;
+}
+
+.fp-export-capturing table th:last-child:has(button) {
+    display: none !important;
+}
+
+/* Densidade executiva compacta para tabelas na exportação de imagem (evita estourar limite de textura 16384px da GPU em faturas longas) */
+.fp-export-capturing table th {
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+}
+.fp-export-capturing table td {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+/* ---------- 9. REFINAMENTOS VISUAIS PARA O TEMA DARK (PRETO PROFUNDO) ---------- */
+
+html[data-theme="dark"] .bg-gray-900,
+html[data-theme="dark"] .bg-gray-900\/80,
+html[data-theme="dark"] .bg-gray-900\/50 {
+    background-color: #0b0c10 !important;
+}
+
+html[data-theme="dark"] .bg-gray-800,
+html[data-theme="dark"] .bg-gray-800\/90,
+html[data-theme="dark"] .bg-gray-800\/80,
+html[data-theme="dark"] .bg-gray-800\/50,
+html[data-theme="dark"] .bg-gray-800\/40 {
+    background-color: #12141b !important;
+}
+
+html[data-theme="dark"] .bg-gray-700,
+html[data-theme="dark"] .bg-gray-700\/50,
+html[data-theme="dark"] .bg-gray-750 {
+    background-color: #1b1e28 !important;
+}
+
+html[data-theme="dark"] .bg-gray-600 {
+    background-color: #262a37 !important;
+}
+
+html[data-theme="dark"] .hover\:bg-gray-800:hover {
+    background-color: #171a23 !important;
+}
+
+html[data-theme="dark"] .hover\:bg-gray-700:hover,
+html[data-theme="dark"] .hover\:bg-gray-600:hover {
+    background-color: #242836 !important;
+}
+
+html[data-theme="dark"] .border-gray-800,
+html[data-theme="dark"] .border-gray-700,
+html[data-theme="dark"] .border-gray-700\/50,
+html[data-theme="dark"] .border-gray-600 {
+    border-color: #232632 !important;
+}
+
+html[data-theme="dark"] .divide-gray-700 > :not([hidden]) ~ :not([hidden]),
+html[data-theme="dark"] .divide-gray-700\/50 > :not([hidden]) ~ :not([hidden]),
+html[data-theme="dark"] .divide-gray-800 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #1f222e !important;
+}
+
+html[data-theme="dark"] .from-gray-800 {
+    --tw-gradient-from: #14161f !important;
+}
+
+html[data-theme="dark"] .via-gray-900,
+html[data-theme="dark"] .to-gray-900 {
+    --tw-gradient-via: #0b0c10 !important;
+    --tw-gradient-to: #07080b !important;
+}
+
+html[data-theme="dark"] .from-blue-900 {
+    --tw-gradient-from: #11162c !important;
+}
+
+html[data-theme="dark"] #invoice-table-body tr:not(:last-child) {
+    border-bottom-color: #1f222e !important;
+}
+
+html[data-theme="dark"] .responsive-table tr {
+    background-color: #12141b;
+    border-color: #232632;
+}
+
+/* ---------- 10. TEMA BRANCO (LIGHT SUAVE — CONFORTO VISUAL) ---------- */
+
+/* Superfícies & Cards (Off-white suave sobre canvas cinza-azulado claro) */
+html[data-theme="light"] .bg-gray-900 {
+    background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] body.bg-gray-900 {
+    background-color: var(--fp-bg-canvas) !important;
+}
+
+html[data-theme="light"] .bg-gray-900\/80,
+html[data-theme="light"] .bg-gray-900\/50,
+html[data-theme="light"] .bg-gray-900\/20 {
+    background-color: #edf1f7 !important;
+}
+
+html[data-theme="light"] .bg-gray-800,
+html[data-theme="light"] .bg-gray-800\/90,
+html[data-theme="light"] .bg-gray-800\/80,
+html[data-theme="light"] .bg-gray-800\/50,
+html[data-theme="light"] .bg-gray-800\/40,
+html[data-theme="light"] .bg-gray-800\/30 {
+    background-color: #f8fafc !important;
+    box-shadow: var(--fp-shadow-sm);
+}
+
+html[data-theme="light"] .bg-gray-700,
+html[data-theme="light"] .bg-gray-700\/50,
+html[data-theme="light"] .bg-gray-700\/30,
+html[data-theme="light"] .bg-gray-700\/20,
+html[data-theme="light"] .bg-gray-750,
+html[data-theme="light"] .bg-gray-750\/50 {
+    background-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .bg-gray-600 {
+    background-color: #cbd5e1 !important;
+}
+
+/* Hovers em superfícies neutras */
+html[data-theme="light"] .hover\:bg-gray-800:hover,
+html[data-theme="light"] .hover\:bg-gray-700:hover,
+html[data-theme="light"] .hover\:bg-gray-600:hover {
+    background-color: #dbe3ee !important;
+}
+
+html[data-theme="light"] tbody tr:not([class*="comparison-"]):nth-child(even) {
+    background-color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] tbody tr:not([class*="comparison-"]):hover {
+    background-color: #e2e8f0 !important;
+}
+
+/* Cabeçalhos de tabela e fundos internos */
+html[data-theme="light"] thead,
+html[data-theme="light"] thead.bg-gray-800,
+html[data-theme="light"] thead.bg-gray-900,
+html[data-theme="light"] thead[class*="bg-gray-900"] {
+    background-color: #e2e8f0 !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="light"] tfoot,
+html[data-theme="light"] tfoot[class*="bg-gray-900"] {
+    background-color: #e2e8f0 !important;
+}
+
+/* Bordas e Divisores */
+html[data-theme="light"] .border-gray-800,
+html[data-theme="light"] .border-gray-700,
+html[data-theme="light"] .border-gray-700\/50,
+html[data-theme="light"] .border-gray-750\/50,
+html[data-theme="light"] .border-gray-600,
+html[data-theme="light"] .border-gray-600\/50 {
+    border-color: #cbd5e1 !important;
+}
+
+html[data-theme="light"] .divide-gray-700 > :not([hidden]) ~ :not([hidden]),
+html[data-theme="light"] .divide-gray-700\/50 > :not([hidden]) ~ :not([hidden]),
+html[data-theme="light"] .divide-gray-800 > :not([hidden]) ~ :not([hidden]),
+html[data-theme="light"] .divide-gray-800\/50 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #d8e0eb !important;
+}
+
+html[data-theme="light"] #invoice-table-body tr:not(:last-child) {
+    border-bottom-color: #d8e0eb !important;
+}
+
+/* Tipografia Geral no Tema Branco (Grafite suave para reduzir fadiga ocular) */
+html[data-theme="light"] .text-white {
+    color: #1e293b !important;
+}
+
+html[data-theme="light"] .text-gray-100,
+html[data-theme="light"] .text-gray-200 {
+    color: #1e293b !important;
+}
+
+html[data-theme="light"] .text-gray-300 {
+    color: #334155 !important;
+}
+
+html[data-theme="light"] .text-gray-400 {
+    color: #52637a !important;
+}
+
+html[data-theme="light"] .text-gray-500 {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .hover\:text-white:hover {
+    color: #0f172a !important;
+}
+
+html[data-theme="light"] .placeholder-gray-500::placeholder {
+    color: #7c8ca1 !important;
+}
+
+/* Cores de destaque com alto contraste sobre fundo branco */
+html[data-theme="light"] .text-indigo-300,
+html[data-theme="light"] .text-indigo-400 {
+    color: #4f46e5 !important;
+}
+
+html[data-theme="light"] .text-blue-300,
+html[data-theme="light"] .text-blue-400 {
+    color: #2563eb !important;
+}
+
+html[data-theme="light"] .text-green-300,
+html[data-theme="light"] .text-green-400 {
+    color: #15803d !important;
+}
+
+html[data-theme="light"] .text-emerald-400 {
+    color: #059669 !important;
+}
+
+html[data-theme="light"] .text-red-300,
+html[data-theme="light"] .text-red-400 {
+    color: #dc2626 !important;
+}
+
+html[data-theme="light"] .text-yellow-300,
+html[data-theme="light"] .text-yellow-400,
+html[data-theme="light"] .text-amber-400 {
+    color: #b45309 !important;
+}
+
+html[data-theme="light"] .text-purple-400 {
+    color: #7c3aed !important;
+}
+
+html[data-theme="light"] .text-orange-400 {
+    color: #c2410c !important;
+}
+
+html[data-theme="light"] .text-cyan-400 {
+    color: #0e7490 !important;
+}
+
+/* Preserva texto BRANCO em botões coloridos, gradientes KPI, pills e badges */
+html[data-theme="light"] button[class*="bg-indigo-"],
+html[data-theme="light"] button[class*="bg-blue-"],
+html[data-theme="light"] button[class*="bg-green-"],
+html[data-theme="light"] button[class*="bg-emerald-"],
+html[data-theme="light"] button[class*="bg-red-"],
+html[data-theme="light"] button[class*="bg-purple-"],
+html[data-theme="light"] button[class*="bg-sky-"],
+html[data-theme="light"] button[class*="bg-teal-"],
+html[data-theme="light"] button[class*="bg-pink-"],
+html[data-theme="light"] button[class*="bg-orange-"],
+html[data-theme="light"] button[class*="bg-yellow-6"],
+html[data-theme="light"] button[class*="from-indigo-"],
+html[data-theme="light"] a[class*="bg-indigo-"],
+html[data-theme="light"] a[class*="bg-blue-"],
+html[data-theme="light"] a[class*="bg-green-"],
+html[data-theme="light"] a[class*="bg-red-"],
+html[data-theme="light"] a[class*="bg-purple-"],
+html[data-theme="light"] a[class*="bg-yellow-6"],
+html[data-theme="light"] .month-button,
+html[data-theme="light"] .month-button *,
+html[data-theme="light"] .debtor-tag,
+html[data-theme="light"] .reminder-card.paid,
+html[data-theme="light"] .reminder-card.paid *,
+html[data-theme="light"] .reminder-card.added,
+html[data-theme="light"] .reminder-card.added *,
+html[data-theme="light"] .fp-keep-white,
+html[data-theme="light"] .fp-keep-white * {
+    color: #ffffff !important;
+}
+
+html[data-theme="light"] button[class*="bg-indigo-"] *,
+html[data-theme="light"] button[class*="bg-blue-"] *,
+html[data-theme="light"] button[class*="bg-green-"] *,
+html[data-theme="light"] button[class*="bg-emerald-"] *,
+html[data-theme="light"] button[class*="bg-red-"] *,
+html[data-theme="light"] button[class*="bg-purple-"] *,
+html[data-theme="light"] button[class*="bg-sky-"] *,
+html[data-theme="light"] button[class*="from-indigo-"] *,
+html[data-theme="light"] a[class*="bg-indigo-"] *,
+html[data-theme="light"] a[class*="bg-yellow-6"] *,
+html[data-theme="light"] a[class*="bg-red-"] *,
+html[data-theme="light"] a[class*="bg-green-"] * {
+    color: #ffffff !important;
+}
+
+/* KPI Cards coloridos com gradiente na tela de Análise */
+html[data-theme="light"] .bg-gradient-to-br.from-indigo-600 .text-white,
+html[data-theme="light"] .bg-gradient-to-br.from-green-600 .text-white,
+html[data-theme="light"] .bg-gradient-to-br.from-yellow-600 .text-white,
+html[data-theme="light"] .bg-gradient-to-br.from-red-600 .text-white {
+    color: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-gradient-to-br.from-indigo-600 [class*="text-indigo-"],
+html[data-theme="light"] .bg-gradient-to-br.from-green-600 [class*="text-green-"],
+html[data-theme="light"] .bg-gradient-to-br.from-yellow-600 [class*="text-yellow-"],
+html[data-theme="light"] .bg-gradient-to-br.from-red-600 [class*="text-red-"] {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Banner de Lembretes de Contas Padrões no Tema Branco */
+html[data-theme="light"] .from-blue-900.via-gray-900.to-gray-900 {
+    background-image: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 55%, #edf1f7 100%) !important;
+    border-color: #93c5fd !important;
+}
+
+/* Banner Total Geral na Análise no Tema Branco */
+html[data-theme="light"] .from-gray-800.to-gray-900 {
+    background-image: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%) !important;
+    border-color: #a5b4fc !important;
+}
+
+/* Banners informativos azuis/vermelhos/verdes no Tema Branco */
+html[data-theme="light"] .bg-blue-900\/50,
+html[data-theme="light"] .bg-blue-900\/20 {
+    background-color: #eff6ff !important;
+    border-color: #bfdbfe !important;
+}
+
+html[data-theme="light"] .text-blue-200 {
+    color: #1e40af !important;
+}
+
+html[data-theme="light"] .bg-green-900,
+html[data-theme="light"] .bg-green-900\/50 {
+    background-color: #dcfce7 !important;
+    border-color: #86efac !important;
+}
+
+html[data-theme="light"] .text-green-200 {
+    color: #166534 !important;
+}
+
+html[data-theme="light"] .bg-red-900\/50,
+html[data-theme="light"] .bg-red-900\/5 {
+    background-color: #fef2f2 !important;
+    border-color: #fecaca !important;
+}
+
+html[data-theme="light"] .text-red-200 {
+    color: #991b1b !important;
+}
+
+html[data-theme="light"] .bg-indigo-900\/50,
+html[data-theme="light"] .bg-indigo-900\/20,
+html[data-theme="light"] .bg-indigo-900\/10 {
+    background-color: #eef2ff !important;
+    border-color: #c7d2fe !important;
+}
+
+html[data-theme="light"] .bg-emerald-900\/10,
+html[data-theme="light"] .bg-emerald-900\/20 {
+    background-color: #ecfdf5 !important;
+}
+
+html[data-theme="light"] .bg-amber-900\/10,
+html[data-theme="light"] .bg-amber-900\/20 {
+    background-color: #fffbeb !important;
+}
+
+/* Inputs, Selects e Textareas no Tema Branco */
+html[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+html[data-theme="light"] select:not(.status-select),
+html[data-theme="light"] textarea {
+    background-color: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+    color: #1e293b !important;
+}
+
+html[data-theme="light"] input:focus,
+html[data-theme="light"] select:focus,
+html[data-theme="light"] textarea:focus {
+    background-color: #ffffff !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px var(--fp-ring) !important;
+}
+
+html[data-theme="light"] .editable-field span:hover {
+    background-color: #eef2ff !important;
+}
+
+html[data-theme="light"] .editable-field input,
+html[data-theme="light"] .editable-field-account input,
+html[data-theme="light"] .editable-field-card input,
+html[data-theme="light"] .editable-field-revenue input,
+html[data-theme="light"] .editable-field-expense input,
+html[data-theme="light"] .editable-field-loan input {
+    background-color: #ffffff !important;
+    border-color: #6366f1 !important;
+    color: #0f172a !important;
+}
+
+/* Badges & Status Selects no Tema Branco */
+html[data-theme="light"] .status-pago,
+html[data-theme="light"] .status-recebido,
+html[data-theme="light"] .status-ativo {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+}
+
+html[data-theme="light"] .status-pendente,
+html[data-theme="light"] .status-a-receber {
+    background-color: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+html[data-theme="light"] .status-vencido,
+html[data-theme="light"] .status-nao-pago,
+html[data-theme="light"] .status-atrasado {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+html[data-theme="light"] .status-a-vencer {
+    background-color: #dbeafe !important;
+    color: #1e40af !important;
+}
+
+html[data-theme="light"] .status-select-pago,
+html[data-theme="light"] .status-select-recebido,
+html[data-theme="light"] .status-select-ativo {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    border: 1px solid #86efac !important;
+}
+
+html[data-theme="light"] .status-select-pendente,
+html[data-theme="light"] .status-select-a-receber {
+    background-color: #fef3c7 !important;
+    color: #92400e !important;
+    border: 1px solid #fcd34d !important;
+}
+
+html[data-theme="light"] .status-select-vencido,
+html[data-theme="light"] .status-select-nao-pago,
+html[data-theme="light"] .status-select-atrasado {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+    border: 1px solid #fca5a5 !important;
+}
+
+html[data-theme="light"] .status-select-a-vencer {
+    background-color: #dbeafe !important;
+    color: #1e40af !important;
+    border: 1px solid #93c5fd !important;
+}
+
+html[data-theme="light"] .debtor-ignorar {
+    background-color: #e2e8f0 !important;
+    color: #475569 !important;
+}
+
+/* Lembretes de Contas Padrões — Estados Pendentes (Branco/Neutro), Adicionado (Amarelo) e Pago (Verde) em TODOS os temas */
+#reminder-cards-container .reminder-card.added {
+    background-color: #ca8a04 !important;
+    border: 1px solid #facc15 !important;
+    box-shadow: 0 4px 12px rgba(202, 138, 4, 0.35) !important;
+}
+#reminder-cards-container .reminder-card.added i,
+#reminder-cards-container .reminder-card.added span {
+    color: #ffffff !important;
+}
+
+#reminder-cards-container .reminder-card.paid {
+    background-color: #15803d !important;
+    border: 1px solid #22c55e !important;
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.38) !important;
+}
+#reminder-cards-container .reminder-card.paid i,
+#reminder-cards-container .reminder-card.paid span {
+    color: #ffffff !important;
+}
+
+/* Lembretes (não pagos / não adicionados) no Tema Branco */
+html[data-theme="light"] #reminder-cards-container .reminder-card:not(.paid):not(.added) {
+    background-color: #f1f5f9 !important;
+    border: 1px solid #94a3b8 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-theme="light"] #reminder-cards-container .reminder-card:not(.paid):not(.added) i {
+    color: #2563eb !important;
+}
+
+html[data-theme="light"] #reminder-cards-container .reminder-card:not(.paid):not(.added) span {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+}
+
+html[data-theme="light"] #reminder-cards-container .reminder-card:not(.paid):not(.added):hover {
+    border-color: #4f46e5 !important;
+    background-color: #e0e7ff !important;
+}
+
+/* Drag Area de Upload */
+html[data-theme="light"] .drag-area {
+    border-color: #cbd5e1 !important;
+    background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .drag-area.active {
+    border-color: #4f46e5 !important;
+    background-color: #eef2ff !important;
+}
+
+/* Botões de Mês no Tema Branco */
+html[data-theme="light"] .month-button.active {
+    border-color: #0f172a !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25) !important;
+}
+
+/* Menu de Ações Dropdown & Modais no Tema Branco */
+html[data-theme="light"] #actions-menu {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: var(--fp-shadow-lg) !important;
+}
+
+html[data-theme="light"] #actions-menu a:hover {
+    background-color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .bg-black.bg-opacity-70,
+html[data-theme="light"] .bg-black.bg-opacity-80,
+html[data-theme="light"] .bg-black\/80 {
+    background-color: rgba(15, 23, 42, 0.45) !important;
+    backdrop-filter: blur(4px);
+}
+
+/* Tabela Responsiva Mobile no Tema Branco */
+@media (max-width: 768px) {
+    html[data-theme="light"] .responsive-table tbody tr {
+        background-color: #ffffff !important;
+        border-color: #e2e8f0 !important;
+        box-shadow: var(--fp-shadow-sm) !important;
+    }
+
+    html[data-theme="light"] .responsive-table td {
+        border-bottom-color: #f1f5f9 !important;
+    }
+
+    html[data-theme="light"] .responsive-table td::before {
+        color: #64748b !important;
+    }
+
+    html[data-theme="light"] .responsive-table .main-info {
+        color: #0f172a !important;
+    }
+}
+
+/* Debug / Comparação no Tema Branco */
+html[data-theme="light"] tr.comparison-match {
+    background-color: #dcfce7 !important;
+}
+html[data-theme="light"] tr.comparison-match td {
+    color: #14532d !important;
+}
+html[data-theme="light"] tr.comparison-mismatch {
+    background-color: #fee2e2 !important;
+}
+html[data-theme="light"] tr.comparison-mismatch td {
+    color: #7f1d1d !important;
+}
+html[data-theme="light"] tr.comparison-missing {
+    background-color: #fef9c3 !important;
+}
+html[data-theme="light"] tr.comparison-missing td {
+    color: #854d0e !important;
+}
+html[data-theme="light"] .comparison-separator {
+    background-color: #cbd5e1 !important;
+}
+
+/* Scrollbar Customizada Adaptativa */
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: var(--fp-scrollbar) !important;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--fp-scrollbar-hover) !important;
+}
+
+/* Páginas de Autenticação (Login / 2FA) */
+.fp-auth-shell {
+    min-height: 100vh;
+    background-color: var(--fp-bg-canvas);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, var(--fp-accent-soft), transparent 70%);
+}
+
+.fp-auth-card {
+    background-color: var(--fp-bg-card);
+    border: 1px solid var(--fp-border);
+    box-shadow: var(--fp-shadow-lg);
+}
+
+/* Botão secundário cinza no Tema Branco */
+html[data-theme="light"] button.bg-gray-700,
+html[data-theme="light"] button.bg-gray-600,
+html[data-theme="light"] a.bg-gray-600,
+html[data-theme="light"] button.bg-gray-800 {
+    border: 1px solid #cbd5e1 !important;
+    color: #1e293b !important;
+}
+
+html[data-theme="light"] button.bg-gray-700:hover,
+html[data-theme="light"] button.bg-gray-600:hover,
+html[data-theme="light"] a.bg-gray-600:hover,
+html[data-theme="light"] button.bg-gray-800:hover {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+
+/* ============================================================================
+   CARTÃO DE STATUS DE BACKUP (borda em gradiente animada + selo de situação)
+   ============================================================================ */
+.fp-backup-card {
+    --bk-a: #22c55e;
+    --bk-b: #38bdf8;
+    --bk-glow: rgba(34, 197, 94, 0.18);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1.5px solid transparent;
+    background:
+        linear-gradient(var(--fp-bg-card), var(--fp-bg-card)) padding-box,
+        linear-gradient(120deg, var(--bk-a), var(--bk-b), var(--bk-a)) border-box;
+    background-size: 100% 100%, 220% 220%;
+    box-shadow: 0 0 0 1px transparent, 0 10px 30px -12px var(--bk-glow);
+    animation: fp-bk-border 7s linear infinite;
+    overflow: hidden;
+}
+
+/* Brilho suave de fundo na cor da situação */
+.fp-backup-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(520px 120px at 0% 0%, var(--bk-glow), transparent 70%);
+    pointer-events: none;
+}
+
+.fp-backup-card[data-state="stale"]   { --bk-a: #f59e0b; --bk-b: #fb7185; --bk-glow: rgba(245, 158, 11, 0.2); }
+.fp-backup-card[data-state="none"]    { --bk-a: #ef4444; --bk-b: #f97316; --bk-glow: rgba(239, 68, 68, 0.2); }
+.fp-backup-card[data-state="loading"] { --bk-a: #6366f1; --bk-b: #a78bfa; --bk-glow: rgba(99, 102, 241, 0.18); }
+.fp-backup-card[data-state="info"]    { --bk-a: #6366f1; --bk-b: #38bdf8; --bk-glow: rgba(99, 102, 241, 0.16); }
+
+.fp-backup-icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--bk-a);
+    background: color-mix(in srgb, var(--bk-a) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--bk-a) 35%, transparent);
+}
+
+.fp-backup-pulse {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bk-a);
+    border: 2px solid var(--fp-bg-card);
+}
+.fp-backup-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--bk-a);
+    animation: fp-bk-pulse 2s ease-out infinite;
+}
+
+.fp-backup-body { position: relative; min-width: 0; flex: 1 1 auto; }
+
+.fp-backup-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.fp-backup-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fp-text-muted);
+}
+
+.fp-backup-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bk-a);
+    background: color-mix(in srgb, var(--bk-a) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--bk-a) 38%, transparent);
+}
+
+.fp-backup-file {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fp-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fp-backup-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 9px;
+}
+
+.fp-backup-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    color: var(--fp-text-secondary);
+    background: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+}
+.fp-backup-chip i { color: var(--bk-a); font-size: 11px; }
+.fp-backup-chip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.fp-backup-copy {
+    position: relative;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fp-text-muted);
+    background: var(--fp-bg-subtle);
+    border: 1px solid var(--fp-border);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+.fp-backup-copy:hover { color: var(--bk-a); border-color: var(--bk-a); transform: translateY(-1px); }
+
+.fp-backup-card--compact { padding: 11px 14px; gap: 12px; animation-duration: 10s; }
+.fp-backup-card--compact .fp-backup-icon { width: 36px; height: 36px; font-size: 15px; border-radius: 11px; }
+
+/* Destaque quando um backup acabou de ser criado */
+.fp-backup-card.is-flash { animation: fp-bk-border 7s linear infinite, fp-bk-flash 1.4s ease-out 1; }
+
+@keyframes fp-bk-border {
+    0%   { background-position: 0 0, 0% 50%; }
+    100% { background-position: 0 0, 220% 50%; }
+}
+@keyframes fp-bk-pulse {
+    0%   { transform: scale(1);   opacity: 0.7; }
+    100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes fp-bk-flash {
+    0%   { box-shadow: 0 0 0 0 var(--bk-glow), 0 10px 30px -12px var(--bk-glow); }
+    40%  { box-shadow: 0 0 0 8px transparent, 0 0 38px 2px var(--bk-glow); }
+    100% { box-shadow: 0 0 0 0 transparent, 0 10px 30px -12px var(--bk-glow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fp-backup-card, .fp-backup-pulse::after { animation: none !important; }
+}
+
+@media (max-width: 520px) {
+    .fp-backup-card { flex-wrap: wrap; }
+    .fp-backup-copy { margin-left: auto; }
+}
