@@ -37,6 +37,12 @@ Primeira versão pública.
 - Credenciais do banco ficam somente em `includes/db.php` (`includes/database.php` apenas o inclui).
 - Rotina de backup centralizada em `includes/backup.php` (usada pelo módulo Backup e pelo atualizador).
 
+### Corrigido
+- **Restaurar backup** (do servidor ou do computador) falhava com `ERROR 1419 … SUPER privilege and binary logging
+  is enabled` em servidores com binlog ativo. Os gatilhos e o `DEFINER` do dump agora são ignorados na importação e
+  recriados em seguida com o usuário da instalação. Se o servidor ainda bloquear, os dados são restaurados e a tela
+  mostra o comando pronto (com botão **Copiar**) para concluir: `php migrations/run.php --sync`.
+
 ### Segurança
 - Rotas da API interna exigem sessão autenticada; cabeçalhos de segurança em todas as respostas.
 - Backups com nome imprevisível e download somente autenticado.

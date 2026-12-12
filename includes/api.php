@@ -3739,6 +3739,18 @@ function execute_restore($conn, $backup_file_path, $config) {
             'utf8mb4_unicode_ci',
             $sql_cleaned
         );
+        // Gatilhos não vêm do dump: com binlog ativo criá-los exige SUPER e o DEFINER pode ser de outro
+        // usuário/servidor. Os dados entram com os valores de sincronização originais e os gatilhos são
+        // recriados logo depois pela migração 001_sync (com o usuário desta instalação).
+        $had_triggers = false;
+        if ($sql_cleaned !== null) {
+            $sql_cleaned = preg_replace_callback('/^DELIMITER ;;\R.*?^DELIMITER ;[ \t]*\R?/ms', function ($m) use (&$had_triggers) {
+                if (stripos($m[0], 'TRIGGER') === false) return $m[0];
+                $had_triggers = true;
+                return '';
+            }, $sql_cleaned);
+            $sql_cleaned = preg_replace('~/\*!50017 DEFINER=[^*]*\*/ ?~', '', $sql_cleaned);
+        }
         if ($sql_cleaned !== null && $sql_cleaned !== $sql_content) {
             file_put_contents($sql_file_path, $sql_cleaned);
         }
@@ -3779,6 +3791,29 @@ function execute_restore($conn, $backup_file_path, $config) {
             'success' => false,
             'message' => 'Arquivos restaurados, mas o banco falhou: ' . substr($clean_error, 0, 220)
         ];
+    }
+
+    // 5. Recria a estrutura de sincronização do app (colunas, tabelas e gatilhos que faltarem)
+    $sync_file = $config['project_root'] . '/migrations/001_sync.php';
+    if (is_file($sync_file)) {
+        try {
+            $conn->select_db($config['dbname']);
+            $migrate = require $sync_file;
+            if (is_callable($migrate)) $migrate($conn);
+        } catch (Throwable $e) {
+            error_log('Restauração: falha ao recriar gatilhos de sincronização: ' . $e->getMessage());
+            $super = stripos($e->getMessage(), 'SUPER') !== false || stripos($e->getMessage(), 'log_bin_trust') !== false;
+            $command = 'sudo mysql -e "SET GLOBAL log_bin_trust_function_creators = 1;" && cd ' . escapeshellarg($config['project_root'])
+                . ' && php migrations/run.php --sync && sudo mysql -e "SET GLOBAL log_bin_trust_function_creators = 0;"';
+            return [
+                'success' => true,
+                'warning' => true,
+                'message' => 'Banco e arquivos restaurados. Só falta recriar os gatilhos de sincronização do app Android'
+                    . ($super ? ' (com o binlog ativo o servidor exige permissão SUPER). Rode no terminal do servidor:'
+                              : ': ' . substr($e->getMessage(), 0, 200) . ' — depois rode no terminal do servidor:'),
+                'command' => $command,
+            ];
+        }
     }
 
     return ['success' => true, 'message' => 'Restauração concluída com sucesso!'];

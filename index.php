@@ -8331,6 +8331,50 @@ if (btnBackup) {
             }
         });
 
+        // Resultado da restauração (com aviso + comando copiável quando algo ficou pendente)
+        function handleRestoreResult(result, statusMsg, okText) {
+            if (result.success && result.warning) {
+                statusMsg.innerHTML = '';
+                const box = document.createElement('div');
+                box.className = 'mt-2 p-3 rounded-lg border border-amber-500/50 bg-amber-500/10 text-left';
+                const p = document.createElement('p');
+                p.className = 'text-sm text-amber-300 font-semibold';
+                p.textContent = result.message;
+                box.appendChild(p);
+                if (result.command) {
+                    const row = document.createElement('div');
+                    row.className = 'mt-2 flex items-stretch rounded-lg overflow-hidden border border-slate-700 bg-slate-950';
+                    const code = document.createElement('code');
+                    code.className = 'flex-1 px-3 py-2 text-xs text-emerald-300 font-mono break-all whitespace-pre-wrap';
+                    code.textContent = result.command;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'shrink-0 px-3 bg-slate-800 hover:bg-indigo-600 text-white text-xs font-semibold';
+                    btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>Copiar';
+                    btn.addEventListener('click', async () => {
+                        let ok = false;
+                        try { await navigator.clipboard.writeText(result.command); ok = true; } catch (_) {
+                            const ta = document.createElement('textarea'); ta.value = result.command; document.body.appendChild(ta);
+                            ta.select(); try { ok = document.execCommand('copy'); } catch (_) {} ta.remove();
+                        }
+                        btn.innerHTML = ok ? '<i class="fa-solid fa-check mr-1"></i>Copiado' : 'Selecione e copie';
+                        setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy mr-1"></i>Copiar'; }, 1800);
+                    });
+                    row.append(code, btn);
+                    box.appendChild(row);
+                }
+                statusMsg.appendChild(box);
+                showToast('Restauração concluída com uma pendência — veja o aviso.', 'warning');
+            } else if (result.success) {
+                statusMsg.textContent = okText;
+                showToast('Restauração concluída! A página será recarregada.');
+                setTimeout(() => window.location.reload(), 2000);
+            } else {
+                showToast(result.message || 'Falha ao restaurar.', 'error');
+                statusMsg.textContent = 'Erro ao restaurar backup: ' + (result.message || '');
+            }
+        }
+
         // Botão Restaurar do Servidor
         document.getElementById('restore-backup-btn').addEventListener('click', async () => {
             const statusMsg = document.getElementById('restore-status-message');
@@ -8338,15 +8382,7 @@ if (btnBackup) {
 
             statusMsg.textContent = 'Restaurando... O sistema pode ficar indisponível. Aguarde...';
             const result = await apiCall('restore_backup', { method: 'POST' });
-
-            if (result.success) {
-                statusMsg.textContent = 'Restauração concluída com sucesso! Recarregando...';
-                showToast('Restauração concluída! A página será recarregada.');
-                setTimeout(() => window.location.reload(), 2000);
-            } else {
-                showToast(result.message || 'Falha ao restaurar.', 'error');
-                statusMsg.textContent = 'Erro ao restaurar backup.';
-            }
+            handleRestoreResult(result, statusMsg, 'Restauração concluída com sucesso! Recarregando...');
         });
 
         // Botão para acionar o input file
@@ -8378,15 +8414,7 @@ if (btnBackup) {
             formData.append('backupFile', file);
 
             const result = await apiCall('upload_restore', { method: 'POST', body: formData });
-
-            if (result.success) {
-                statusMsg.textContent = 'Restauração do upload concluída! Recarregando...';
-                showToast('Restauração concluída! A página será recarregada.');
-                setTimeout(() => window.location.reload(), 2000);
-            } else {
-                showToast(result.message || 'Falha ao restaurar.', 'error');
-                statusMsg.textContent = 'Erro ao restaurar backup.';
-            }
+            handleRestoreResult(result, statusMsg, 'Restauração do upload concluída! Recarregando...');
             fileInput.value = ''; // Limpa o input
         });
 
