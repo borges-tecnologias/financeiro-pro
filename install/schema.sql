@@ -1,8 +1,8 @@
--- Financeiro Pro — estrutura do banco (sem dados). Importe uma vez numa instalação nova:
---   mysql -u USUARIO -p BANCO < install/schema.sql   e depois:  php migrations/run.php
+-- Financeiro Pro — estrutura do banco (sem dados), compatível com MySQL 5.7+/8.x e MariaDB 10.3+.
+-- O instalador (install.php) aplica a collation ideal do servidor em cada tabela.
+-- Manual:  mysql -u USUARIO -p BANCO < install/schema.sql   e depois:  php migrations/run.php
 SET NAMES utf8mb4;
-/*M!999999\- enable the sandbox mode */ 
-/*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
+SET FOREIGN_KEY_CHECKS = 0;
 CREATE TABLE IF NOT EXISTS `account_transactions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `transaction_date` date NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS `account_transactions` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_account_transactions_sync_uuid` (`sync_uuid`),
   KEY `idx_account_transactions_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `account_transactions_trash` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `original_id` int(11) NOT NULL,
@@ -34,14 +34,14 @@ CREATE TABLE IF NOT EXISTS `account_transactions_trash` (
   `sync_uuid` char(36) DEFAULT NULL,
   `updated_at_sync` datetime(3) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `api_login_attempts` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `ip` varchar(64) NOT NULL,
   `attempted_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   KEY `idx_attempt_ip` (`ip`,`attempted_at`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `api_tokens` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS `api_tokens` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_token_hash` (`token_hash`),
   KEY `idx_token_user` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `auth_tokens` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS `auth_tokens` (
   UNIQUE KEY `selector` (`selector`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `auth_tokens_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `backups` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `file_name` varchar(255) NOT NULL,
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS `backups` (
   `file_size` bigint(20) DEFAULT NULL COMMENT 'Tamanho em bytes',
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `card_transactions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `card_id` int(11) NOT NULL,
@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS `card_transactions` (
   KEY `idx_purchase_id` (`purchase_id`),
   KEY `idx_card_transactions_sync_upd` (`updated_at_sync`),
   CONSTRAINT `card_transactions_ibfk_1` FOREIGN KEY (`card_id`) REFERENCES `credit_cards` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `card_transactions_trash` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `original_id` int(11) NOT NULL,
@@ -115,7 +115,7 @@ CREATE TABLE IF NOT EXISTS `card_transactions_trash` (
   `sync_uuid` char(36) DEFAULT NULL,
   `updated_at_sync` datetime(3) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `categories` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(50) NOT NULL,
@@ -126,7 +126,7 @@ CREATE TABLE IF NOT EXISTS `categories` (
   UNIQUE KEY `name` (`name`),
   UNIQUE KEY `uq_categories_sync_uuid` (`sync_uuid`),
   KEY `idx_categories_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `category_budgets` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `category_id` int(11) NOT NULL,
@@ -138,7 +138,7 @@ CREATE TABLE IF NOT EXISTS `category_budgets` (
   UNIQUE KEY `uq_category_budgets_sync_uuid` (`sync_uuid`),
   KEY `idx_category_budgets_sync_upd` (`updated_at_sync`),
   CONSTRAINT `category_budgets_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `category_rules` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `keyword` varchar(100) NOT NULL,
@@ -151,7 +151,7 @@ CREATE TABLE IF NOT EXISTS `category_rules` (
   KEY `category_id` (`category_id`),
   KEY `idx_category_rules_sync_upd` (`updated_at_sync`),
   CONSTRAINT `category_rules_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `credit_cards` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `bank_name` varchar(255) NOT NULL,
@@ -161,7 +161,7 @@ CREATE TABLE IF NOT EXISTS `credit_cards` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_credit_cards_sync_uuid` (`sync_uuid`),
   KEY `idx_credit_cards_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `default_reminders` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
@@ -169,7 +169,7 @@ CREATE TABLE IF NOT EXISTS `default_reminders` (
   `status` enum('ativo','inativo') NOT NULL DEFAULT 'ativo',
   `display_order` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `expenses` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `transaction_date` date NOT NULL,
@@ -187,7 +187,7 @@ CREATE TABLE IF NOT EXISTS `expenses` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_expenses_sync_uuid` (`sync_uuid`),
   KEY `idx_expenses_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `expenses_trash` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `transaction_date` date NOT NULL,
@@ -203,7 +203,7 @@ CREATE TABLE IF NOT EXISTS `expenses_trash` (
   `sync_uuid` char(36) DEFAULT NULL,
   `updated_at_sync` datetime(3) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `family_split_config` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `israel_percentage` decimal(5,2) NOT NULL DEFAULT 50.00,
@@ -211,12 +211,12 @@ CREATE TABLE IF NOT EXISTS `family_split_config` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `fp_migrations` (
   `name` varchar(190) NOT NULL,
   `applied_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `invoices` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `vendor` varchar(255) NOT NULL,
@@ -236,7 +236,7 @@ CREATE TABLE IF NOT EXISTS `invoices` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_invoices_sync_uuid` (`sync_uuid`),
   KEY `idx_invoices_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `loans` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `loan_date` date NOT NULL,
@@ -253,7 +253,7 @@ CREATE TABLE IF NOT EXISTS `loans` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_loans_sync_uuid` (`sync_uuid`),
   KEY `idx_loans_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `push_subscriptions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) NOT NULL,
@@ -265,7 +265,7 @@ CREATE TABLE IF NOT EXISTS `push_subscriptions` (
   UNIQUE KEY `endpoint` (`endpoint`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `push_subscriptions_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `reminders_status` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `reminder_name` varchar(100) NOT NULL,
@@ -274,7 +274,7 @@ CREATE TABLE IF NOT EXISTS `reminders_status` (
   `status` tinyint(4) NOT NULL DEFAULT 0 COMMENT '0=pendente, 1=adicionada, 2=paga',
   PRIMARY KEY (`id`),
   UNIQUE KEY `reminder_period` (`reminder_name`,`status_month`,`status_year`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `revenues` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `transaction_date` date NOT NULL,
@@ -292,7 +292,7 @@ CREATE TABLE IF NOT EXISTS `revenues` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_revenues_sync_uuid` (`sync_uuid`),
   KEY `idx_revenues_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `salaries` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `debtor_name` varchar(100) NOT NULL,
@@ -305,7 +305,7 @@ CREATE TABLE IF NOT EXISTS `salaries` (
   UNIQUE KEY `debtor_period` (`debtor_name`,`salary_month`,`salary_year`),
   UNIQUE KEY `uq_salaries_sync_uuid` (`sync_uuid`),
   KEY `idx_salaries_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `settings` (
   `setting_key` varchar(100) NOT NULL,
   `setting_value` varchar(255) NOT NULL,
@@ -314,7 +314,7 @@ CREATE TABLE IF NOT EXISTS `settings` (
   PRIMARY KEY (`setting_key`),
   UNIQUE KEY `uq_settings_sync_uuid` (`sync_uuid`),
   KEY `idx_settings_sync_upd` (`updated_at_sync`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `sync_tombstones` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `table_name` varchar(64) NOT NULL,
@@ -322,7 +322,7 @@ CREATE TABLE IF NOT EXISTS `sync_tombstones` (
   `deleted_at` datetime(3) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_tomb_uuid` (`sync_uuid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS `usuarios` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
@@ -335,5 +335,5 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
   `email` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+SET FOREIGN_KEY_CHECKS = 1;

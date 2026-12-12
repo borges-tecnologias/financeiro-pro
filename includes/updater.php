@@ -24,7 +24,7 @@ function fp_update_protected(): array {
         'includes/db.php', 'includes/config.php', 'includes/update_settings.php',
         'includes/credentials/', 'includes/logs/',
         'envios/', 'backups/', 'temp/', 'vendor/', 'db/', '.backups/',
-        '.user.ini', '.htaccess', '.well-known/', 'database_backup.sql',
+        '.user.ini', '.htaccess', '.well-known/', 'install.php', 'database_backup.sql',
     ];
 }
 

@@ -10,14 +10,27 @@ backup, notificações push e API para o aplicativo Android (sincronização off
 - Composer (dependências em `vendor/`)
 
 ## Instalação
-1. Copie os arquivos para a pasta do site.
-2. `composer install --no-dev`
-3. Crie o banco e importe a estrutura: `mysql -u USUARIO -p BANCO < install/schema.sql`; depois copie e preencha:
+
+### Pelo navegador (recomendado)
+1. Copie os arquivos para a pasta do site e rode `composer install --no-dev`.
+2. Abra `https://seu-dominio/install.php`. O assistente:
+   - verifica PHP, extensões, Composer, `mysqldump`/`tar` e as **permissões das pastas**. Quando algo falha,
+     mostra o comando `sudo` pronto para corrigir, com o botão **Copiar**;
+   - conecta ao **MariaDB ou MySQL** (cria o banco se quiser) e escolhe a collation ideal do servidor;
+   - cria o **administrador** com usuário e senha escolhidos, e os responsáveis pelos gastos;
+   - gera `includes/db.php` e `includes/config.php`, aplica as migrações e se remove do servidor.
+3. Depois de instalado o `install.php` fica bloqueado (se não tiver sido apagado, remova-o).
+
+### Pela linha de comando
+1. `composer install --no-dev`
+2. Crie o banco e importe a estrutura: `mysql -u USUARIO -p BANCO < install/schema.sql`; depois copie e preencha:
    - `includes/db.example.php` → `includes/db.php` (acesso ao banco)
    - `includes/config.example.php` → `includes/config.php` (URL, SMTP, chaves push, Google Drive)
-4. Aplique as migrações: `php migrations/run.php`
+3. Aplique as migrações: `php migrations/run.php`
    e crie o administrador: `php install/create_admin.php usuario "Seu Nome"`
-5. Cron (opcional):
+
+### Agendamentos
+Cron (opcional):
    ```
    0 8 * * *   php /caminho/cron/daily_report.php
    0 8 * * 1   php /caminho/cron/weekly_report.php

@@ -19,7 +19,13 @@ Primeira versão pública.
 - Exportação executiva em **PDF e Excel** em todos os módulos, com KPIs, gráficos de impressão
   (ranking, situação, linha do tempo), tabelas coloridas por situação/responsável e aba "Resumo Executivo".
 - Temas Branco, Azul e Dark no portal e no Painel Admin.
-- Instalação nova: `install/schema.sql` (estrutura sem dados) e `install/create_admin.php`.
+- **Instalador web** (`install.php`) em 4 etapas, para **MariaDB ou MySQL**: verifica requisitos (PHP, extensões,
+  Composer, utilitários de backup) e permissões das pastas, mostrando o comando `sudo` de correção com botão
+  **Copiar**; testa a conexão (e cria o banco, se quiser); cria o administrador com usuário e senha escolhidos;
+  gera `includes/db.php`/`includes/config.php`, aplica as migrações e se autoexclui. Fica bloqueado após a instalação
+  e o atualizador nunca o envia para uma instalação existente.
+- Instalação pela linha de comando: `install/schema.sql` (estrutura sem dados, compatível com MySQL 5.7+/8.x e
+  MariaDB 10.3+) e `install/create_admin.php`.
 - Documentação: `README.md`, `docs/API.md` e este changelog.
 
 ### Alterado
